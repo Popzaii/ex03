@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ประวัติส่วนตัว - My Profile</title>
+    
+    <!-- Google Font: Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .header-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 0;
+            margin-bottom: 40px;
+        }
+        .card {
+            border: none;
+            border-radius: 15px;
+            transition: transform 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .icon-box {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="header-section text-center">
+        <div class="container">
+            <img src="https://via.placeholder.com" class="rounded-circle profile-img mb-3" alt="รูปภาพส่วนตัว">
+            <h1 class="fw-bold">นางสาวธนพร อุทัยเสรี</h1>
+            <p class="lead">นักศึกษาคณะวิทยาการจัดการ</p>
+        </div>
+    </header>
+
+    <div class="container mb-5">
+        <div class="row g-4">
+            
+            <!-- ข้อมูลส่วนตัว -->
+            <div class="col-md-6">
+                <div class="card h-100 p-4">
+                    <h3 class="text-primary mb-3">ข้อมูลส่วนตัว</h3>
+                    <ul class="list-unstyled">
+                        <li><strong>ชื่อ-นามสกุล:</strong> นางสาวธนพร อุทัยเสรี</li>
+                        <li><strong>ชื่อเล่น:</strong> ป๊อป</li>
+                        <li><strong>วันเกิด:</strong> 6 ธันวาคม 2536</li>
+                        <li><strong>ช่องทางติดต่อ:0933928168</strong> ayes.tnputsr@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ความชอบ -->
+            <div class="col-md-6">
+                <div class="card h-100 p-4">
+                    <h3 class="text-success mb-3">ความชอบ (Interests)</h3>
+                    <p>มีความสนใจในด้านการทำอาหาร</p>
+                </div>
+            </div>
+
+            <!-- ของกินที่ชอบ -->
+            <div class="col-md-4">
+                <div class="card h-100 p-4 text-center">
+                    <div class="icon-box">🍲</div>
+                    <h4>ของกินที่ชอบ</h4>
+                    <p>กุ้งชุบแป้งทอด</p>
+                </div>
+            </div>
+
+            <!-- กิจกรรมที่ชอบ -->
+            <div class="col-md-4">
+                <div class="card h-100 p-4 text-center">
+                    <div class="icon-box">🎸</div>
+                    <h4>กิจกรรมที่ชอบ</h4>
+                    <p>ฟังเพลงตอนทำงาน, เล่นบาสเกตบอล, และอ่านบทความ IT</p>
+                </div>
+            </div>
+
+            <!-- บุคคลที่ชอบ -->
+            <div class="col-md-4">
+                <div class="card h-100 p-4 text-center">
+                    <div class="icon-box">👤</div>
+                    <h4>บุคคลที่ชอบ</h4>
+                    <p>ณเดช</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="text-center py-4 text-muted">
+        <p>© 2024 My Profile - Created with Bootstrap</p>
+    </footer>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net"></script>
+</body>
+</html>
