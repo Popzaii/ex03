@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>โปรแกรมคำนวณปริมาณคอนกรีต</title>
+    <!-- Google Font: Prompt -->
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net" rel="stylesheet">
+    <style>
+        body { font-family: 'Prompt', sans-serif; background-color: #fdfdfd; }
+        .concrete-card { max-width: 500px; margin: 50px auto; border-radius: 15px; border-left: 8px solid #198754; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .result-panel { background-color: #f8f9fa; border-radius: 10px; padding: 20px; display: none; border: 1px solid #dee2e6; }
+        .highlight { color: #198754; font-weight: 600; }
+        .order-highlight { color: #dc3545; font-weight: 700; font-size: 1.5rem; }
+    </style>
+</head>
+<body>
+
+<div class="container py-5">
+    <div class="card concrete-card p-4">
+        <h3 class="fw-bold mb-4 text-success">คำนวณคอนกรีตสำหรับ "เทพื้น"</h3>
+        
+        <div class="mb-3">
+            <label class="form-label">พื้นที่ที่ต้องการเท (ตารางเมตร)</label>
+            <input type="number" id="area" class="form-control" placeholder="ตัวอย่าง: 36" step="any">
+        </div>
+        
+        <div class="mb-4">
+            <label class="form-label">ความหนาของพื้น (เซนติเมตร)</label>
+            <input type="number" id="thickness" class="form-control" placeholder="ตัวอย่าง: 15" step="any">
+        </div>
+
+        <button onclick="calculateConcrete()" class="btn btn-success btn-lg w-100 mb-4">คำนวณปริมาณคิว</button>
+
+        <div id="resultPanel" class="result-panel">
+            <p class="mb-2">ปริมาณคอนกรีตที่คำนวณได้: <span id="rawCube" class="highlight"></span> คิว</p>
+            <hr>
+            <p class="mb-1 text-muted">แนะนำปริมาณที่ควรสั่ง (เผื่อ 5-10%):</p>
+            <div id="orderCube" class="order-highlight"></div>
+            <small class="text-muted">*ปัดเศษขึ้นเป็นจำนวนเต็มเพื่อความสะดวกในการสั่งรถโม่</small>
+        </div>
+    </div>
+</div>
+
+<script>
+    function calculateConcrete() {
+        const area = parseFloat(document.getElementById('area').value);
+        const thick = parseFloat(document.getElementById('thickness').value);
+        const resultPanel = document.getElementById('resultPanel');
+
+        if (area > 0 && thick > 0) {
+            // สูตร: พื้นที่ (ตร.ม.) x ความหนา (ซม.) x 0.01
+            const cube = area * thick * 0.01;
+            
+            // คำนวณปริมาณที่ควรสั่ง (เผื่อ 10% ตามกรณีตัวอย่างที่ 5.4 คิว ให้สั่ง 6 คิว)
+            // ใช้ Math.ceil เพื่อปัดเศษขึ้นเป็นจำนวนเต็ม
+            const orderAmount = Math.ceil(cube * 1.1); 
+
+            // แสดงผล
+            document.getElementById('rawCube').innerText = cube.toLocaleString(undefined, {minimumFractionDigits: 1, maximumFractionDigits: 2});
+            document.getElementById('orderCube').innerText = orderAmount + " คิว";
+            resultPanel.style.display = 'block';
+        } else {
+            alert("กรุณาระบุพื้นที่และความหนาให้ถูกต้อง");
+        }
+    }
+</script>
+
+</body>
+</html>
